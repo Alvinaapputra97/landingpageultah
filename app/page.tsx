@@ -1,9 +1,5 @@
 import Image from "next/image";
 
-const youtubeVideoUrl =
-  "https://www.youtube.com/watch?v=IzvZ0gOXiNA&list=RDIzvZ0gOXiNA&start_radio=1";
-const youtubeEmbedUrl =
-  "https://www.youtube.com/embed/IzvZ0gOXiNA?autoplay=1&loop=1&playlist=IzvZ0gOXiNA";
 const birthdaySenders = ["Andhika", "Azwar", "Adi", "Alvin", "Firda"];
 
 export default function Home() {
@@ -133,19 +129,31 @@ export default function Home() {
           </div>
 
           <div className="music-area">
-            <div className="youtube-player">
-              <iframe
-                src={youtubeEmbedUrl}
-                title="Lagu ulang tahun di YouTube"
-                allow="autoplay; encrypted-media; picture-in-picture"
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
+            <div className="music-player">
+              <div className="music-track">
+                <span className="music-icon" aria-hidden="true">
+                  ♫
+                </span>
+                <div>
+                  <strong>Selamat Ulang Tahun</strong>
+                  <span>Jamrud</span>
+                </div>
+              </div>
+              <audio
+                autoPlay
+                controls
+                loop
+                preload="auto"
+                aria-label="Jamrud - Selamat Ulang Tahun"
+              >
+                <source
+                  src="/jamrud-selamat-ulang-tahun.mp3"
+                  type="audio/mpeg"
+                />
+              </audio>
             </div>
             <p className="music-caption">
-              Autoplay dapat diblokir browser—tekan play jika lagu belum mulai.{" "}
-              <a href={youtubeVideoUrl} target="_blank" rel="noreferrer">
-                Buka di YouTube ↗
-              </a>
+              Jika belum terdengar, tekan play—browser dapat membatasi autoplay.
             </p>
           </div>
         </section>
