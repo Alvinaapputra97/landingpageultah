@@ -1,4 +1,5 @@
 import Image from "next/image";
+import MusicPlayer from "./music-player";
 
 const birthdaySenders = ["Andhika", "Azwar", "Adi", "Alvin", "Firda"];
 
@@ -129,32 +130,7 @@ export default function Home() {
           </div>
 
           <div className="music-area">
-            <div className="music-player">
-              <div className="music-track">
-                <span className="music-icon" aria-hidden="true">
-                  ♫
-                </span>
-                <div>
-                  <strong>Selamat Ulang Tahun</strong>
-                  <span>Jamrud</span>
-                </div>
-              </div>
-              <audio
-                autoPlay
-                controls
-                loop
-                preload="auto"
-                aria-label="Jamrud - Selamat Ulang Tahun"
-              >
-                <source
-                  src="/jamrud-selamat-ulang-tahun.mp3"
-                  type="audio/mpeg"
-                />
-              </audio>
-            </div>
-            <p className="music-caption">
-              Jika belum terdengar, tekan play—browser dapat membatasi autoplay.
-            </p>
+            <MusicPlayer />
           </div>
         </section>
 
