@@ -1,7 +1,10 @@
 import Image from "next/image";
 
-const spotifySearchUrl =
-  "https://open.spotify.com/search/Jamrud%20Selamat%20Ulang%20Tahun";
+const youtubeVideoUrl =
+  "https://www.youtube.com/watch?v=IzvZ0gOXiNA&list=RDIzvZ0gOXiNA&start_radio=1";
+const youtubeEmbedUrl =
+  "https://www.youtube.com/embed/IzvZ0gOXiNA?autoplay=1&loop=1&playlist=IzvZ0gOXiNA";
+const birthdaySenders = ["Andhika", "Azwar", "Adi", "Alvin", "Firda"];
 
 export default function Home() {
   return (
@@ -13,6 +16,21 @@ export default function Home() {
         <span className="confetti confetti-four" />
         <span className="confetti confetti-five" />
         <span className="confetti confetti-six" />
+      </div>
+      <div className="ribbon-rain" aria-hidden="true">
+        {Array.from({ length: 40 }, (_, index) => (
+          <span
+            className={`ribbon ribbon-color-${index % 3}`}
+            key={index}
+            style={{
+              left: `${((index * 37) % 97) + 1}%`,
+              width: `${7 + (index % 4) * 2}px`,
+              height: `${22 + (index % 4) * 8}px`,
+              animationDelay: `-${(index * 3) % 17}s`,
+              animationDuration: `${12 + (index % 8)}s`,
+            }}
+          />
+        ))}
       </div>
 
       <div className="page-shell">
@@ -47,34 +65,17 @@ export default function Home() {
               nyata!
             </p>
 
-            <div className="wish-note">
-              <span className="wish-note-icon" aria-hidden="true">
-                🎂
-              </span>
-              <p>
-                Satu tahun lebih hebat,
-                <br />
-                satu alasan lagi untuk bahagia.
-              </p>
+            <div className="birthday-from">
+              <p className="sender-label">Ucapan hangat dari:</p>
+              <div className="sender-list">
+                {birthdaySenders.map((name) => (
+                  <span className="sender-pill" key={name}>
+                    {name}
+                  </span>
+                ))}
+              </div>
             </div>
 
-            <a
-              className="music-button"
-              href={spotifySearchUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span className="play-icon" aria-hidden="true">
-                ▶
-              </span>
-              Putar lagu ulang tahun
-              <span className="button-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </a>
-            <p className="music-caption">
-              Lagu “Selamat Ulang Tahun” dari Jamrud · Spotify
-            </p>
           </div>
 
           <div className="photo-column">
@@ -85,8 +86,8 @@ export default function Home() {
               </div>
               <div className="photo-wrap">
                 <Image
-                  src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=85"
-                  alt="Dekorasi pesta ulang tahun penuh warna"
+                  src="/foto-bu-gemah.png"
+                  alt="Foto Bu Gemah"
                   fill
                   priority
                   sizes="(max-width: 760px) 90vw, 42vw"
@@ -105,6 +106,19 @@ export default function Home() {
               </div>
             </div>
 
+            <div className="minion-card">
+              <div className="minion-image">
+                <Image
+                  src="/minion.jpg"
+                  alt="Sekelompok Minion"
+                  fill
+                  sizes="(max-width: 760px) 32vw, 160px"
+                  className="minion-photo"
+                />
+              </div>
+              <span>teman pesta ceria</span>
+            </div>
+
             <div className="floating-sticker sticker-cake" aria-hidden="true">
               🎂
             </div>
@@ -116,6 +130,23 @@ export default function Home() {
               <strong>TERBAIK</strong>
               <span>DIMULAI DI SINI</span>
             </div>
+          </div>
+
+          <div className="music-area">
+            <div className="youtube-player">
+              <iframe
+                src={youtubeEmbedUrl}
+                title="Lagu ulang tahun di YouTube"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </div>
+            <p className="music-caption">
+              Autoplay dapat diblokir browser—tekan play jika lagu belum mulai.{" "}
+              <a href={youtubeVideoUrl} target="_blank" rel="noreferrer">
+                Buka di YouTube ↗
+              </a>
+            </p>
           </div>
         </section>
 
