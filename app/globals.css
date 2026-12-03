@@ -1,26 +1,521 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #20233a;
+  --muted: #73758a;
+  --yellow: #ffd84d;
+  --blue: #5478e8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  margin: 0;
+  color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.birthday-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 2% 94%, rgba(255, 201, 88, 0.22), transparent 28%),
+    radial-gradient(ellipse at 98% 4%, rgba(111, 145, 255, 0.12), transparent 30%),
+    #fffaf0;
+}
+
+.page-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(1180px, calc(100% - 64px));
+  min-height: 100vh;
+  flex-direction: column;
+  margin: 0 auto;
+}
+
+.topbar,
+.page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar {
+  min-height: 88px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.brand-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--yellow);
+  color: #26233a;
+  font-size: 20px;
+}
+
+.topbar-note,
+.page-footer {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.birthday-card {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 0.92fr;
+  align-items: center;
+  gap: clamp(42px, 8vw, 110px);
+  padding: 38px 0 64px;
+}
+
+.birthday-copy {
+  padding: 10px 0 18px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 22px;
+  color: #676a80;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+}
+
+.eyebrow-sparkle {
+  color: #e8a82f;
+  font-size: 18px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(52px, 7.3vw, 88px);
+  font-weight: 850;
+  letter-spacing: -0.085em;
+  line-height: 0.99;
+}
+
+.title-period {
+  color: #f3bb37;
+}
+
+.intro {
+  max-width: 430px;
+  margin: 25px 0 0;
+  color: #73758a;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.wish-note {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 26px 0 27px;
+}
+
+.wish-note-icon {
+  display: grid;
+  width: 45px;
+  height: 45px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #f1e7d3;
+  border-radius: 15px;
+  background: #fffdf8;
+  font-size: 21px;
+}
+
+.wish-note p {
+  margin: 0;
+  color: #4a4b60;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+.music-button {
+  display: inline-flex;
+  min-height: 54px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  border-radius: 15px;
+  background: #20233a;
+  box-shadow: 0 9px 22px rgba(32, 35, 58, 0.15);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.music-button:hover {
+  transform: translateY(-2px);
+  background: #303552;
+  box-shadow: 0 13px 26px rgba(32, 35, 58, 0.2);
+}
+
+.play-icon {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: #20233a;
+  font-size: 9px;
+}
+
+.button-arrow {
+  margin-left: 5px;
+  color: #ffda61;
+  font-size: 17px;
+}
+
+.music-caption {
+  margin: 10px 0 0 2px;
+  color: #9292a0;
+  font-size: 10px;
+}
+
+.photo-column {
+  position: relative;
+  width: min(100%, 450px);
+  justify-self: end;
+}
+
+.photo-frame {
+  position: relative;
+  padding: 14px;
+  transform: rotate(2deg);
+  border: 1px solid rgba(47, 49, 72, 0.07);
+  border-radius: 25px;
+  background: #fff;
+  box-shadow:
+    0 28px 75px rgba(73, 73, 91, 0.14),
+    0 3px 8px rgba(73, 73, 91, 0.04);
+}
+
+.photo-topline,
+.photo-bottomline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1px 5px 11px;
+  color: #85869a;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.photo-topline span:last-child {
+  color: #e9b33a;
+  letter-spacing: 0.25em;
+}
+
+.photo-wrap {
+  position: relative;
+  aspect-ratio: 1 / 1.08;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #f4d875;
+}
+
+.birthday-photo {
+  object-fit: cover;
+}
+
+.photo-wrap::after {
+  position: absolute;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent 56%, rgba(29, 30, 43, 0.5));
+  content: "";
+  inset: 0;
+  pointer-events: none;
+}
+
+.photo-label {
+  position: absolute;
+  z-index: 2;
+  right: 16px;
+  bottom: 17px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.photo-label-heart {
+  color: #ffda61;
+  font-size: 17px;
+}
+
+.photo-bottomline {
+  padding: 11px 5px 0;
+}
+
+.photo-bottomline span:last-child {
+  color: #edbd43;
+  letter-spacing: 0.24em;
+}
+
+.floating-sticker {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  width: 62px;
+  height: 62px;
+  place-items: center;
+  border: 5px solid #fffaf0;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(53, 56, 83, 0.12);
+  font-size: 27px;
+}
+
+.sticker-cake {
+  top: 8%;
+  left: -9%;
+  transform: rotate(-10deg);
+  background: #ffdf71;
+}
+
+.sticker-star {
+  right: -7%;
+  bottom: 20%;
+  transform: rotate(11deg);
+  background: #8ca3ff;
+}
+
+.date-stamp {
+  position: absolute;
+  right: -9%;
+  bottom: -7%;
+  display: flex;
+  width: 104px;
+  height: 104px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(8deg);
+  border: 1px dashed rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: #ffda61;
+  box-shadow: 0 10px 26px rgba(91, 76, 25, 0.13);
+  color: #353246;
+  text-align: center;
+}
+
+.date-stamp span {
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.date-stamp strong {
+  margin: 3px 0;
+  font-size: 12px;
+  letter-spacing: -0.04em;
+}
+
+.page-footer {
+  min-height: 62px;
+  border-top: 1px solid rgba(37, 39, 61, 0.08);
+}
+
+.footer-dots {
+  color: #e9b33a;
+  font-size: 7px;
+  letter-spacing: 0.45em;
+}
+
+.background-confetti {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti {
+  position: absolute;
+  display: block;
+  width: 9px;
+  height: 17px;
+  border-radius: 4px;
+  opacity: 0.55;
+}
+
+.confetti-one {
+  top: 19%;
+  left: 7%;
+  transform: rotate(36deg);
+  background: #f4c54b;
+}
+
+.confetti-two {
+  top: 26%;
+  left: 48%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8299ed;
+}
+
+.confetti-three {
+  top: 72%;
+  left: 43%;
+  transform: rotate(-35deg);
+  background: #8ba1f0;
+}
+
+.confetti-four {
+  top: 14%;
+  right: 16%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f1bf45;
+}
+
+.confetti-five {
+  right: 8%;
+  bottom: 17%;
+  transform: rotate(29deg);
+  background: #8ba1f0;
+}
+
+.confetti-six {
+  bottom: 35%;
+  left: 5%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #efaeaa;
+}
+
+@media (max-width: 760px) {
+  .page-shell {
+    width: min(100% - 40px, 520px);
+  }
+
+  .topbar {
+    min-height: 72px;
+  }
+
+  .topbar-note {
+    font-size: 10px;
+  }
+
+  .birthday-card {
+    grid-template-columns: 1fr;
+    gap: 46px;
+    padding: 35px 0 50px;
+  }
+
+  .birthday-copy {
+    padding: 0;
+  }
+
+  h1 {
+    font-size: clamp(54px, 13vw, 76px);
+  }
+
+  .photo-column {
+    width: min(88%, 390px);
+    justify-self: center;
+  }
+
+  .sticker-cake {
+    left: -11%;
+  }
+
+  .sticker-star {
+    right: -10%;
+  }
+
+  .date-stamp {
+    right: -9%;
+  }
+}
+
+@media (max-width: 420px) {
+  .page-shell {
+    width: calc(100% - 32px);
+  }
+
+  .topbar-note {
+    max-width: 130px;
+    text-align: right;
+  }
+
+  .intro {
+    font-size: 14px;
+  }
+
+  .music-button {
+    gap: 9px;
+    padding: 0 13px;
+    font-size: 12px;
+  }
+
+  .floating-sticker {
+    width: 54px;
+    height: 54px;
+    border-width: 4px;
+    border-radius: 17px;
+    font-size: 23px;
+  }
+
+  .date-stamp {
+    width: 88px;
+    height: 88px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
